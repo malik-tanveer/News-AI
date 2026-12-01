@@ -49,15 +49,29 @@
 
 // export default LiveNews;
 
-
-
 import { useState } from "react";
 
 const newsChannels = [
-  { name: "BBC News", url: "https://www.youtube.com/embed/LiveBBCNews", thumbnail: "https://via.placeholder.com/150?text=BBC+News" },
-  { name: "CNN Live", url: "https://www.youtube.com/embed/LiveCNN", thumbnail: "https://via.placeholder.com/150?text=CNN+Live" },
-  { name: "Al Jazeera", url: "https://www.youtube.com/embed/LiveAlJazeera", thumbnail: "https://via.placeholder.com/150?text=Al+Jazeera" },
-  { name: "Geo News", url: "https://www.youtube.com/embed/LiveGeoNews", thumbnail: "https://via.placeholder.com/150?text=Geo+News" },
+  {
+    name: "BBC News",
+    url: "https://www.youtube.com/embed/LiveBBCNews",
+    thumbnail: "https://via.placeholder.com/150?text=BBC+News",
+  },
+  {
+    name: "CNN Live",
+    url: "https://www.youtube.com/embed/LiveCNN",
+    thumbnail: "https://via.placeholder.com/150?text=CNN+Live",
+  },
+  {
+    name: "Al Jazeera",
+    url: "https://www.youtube.com/embed/LiveAlJazeera",
+    thumbnail: "https://via.placeholder.com/150?text=Al+Jazeera",
+  },
+  {
+    name: "Geo News",
+    url: "https://www.youtube.com/embed/LiveGeoNews",
+    thumbnail: "https://via.placeholder.com/150?text=Geo+News",
+  },
 ];
 
 export default function LiveNewsPage() {
@@ -65,7 +79,9 @@ export default function LiveNewsPage() {
 
   return (
     <div className="p-6 bg-gray-900 min-h-screen text-white">
-      <h1 className="text-3xl font-bold text-center mb-6">Live News Channels</h1>
+      <h1 className="text-3xl font-bold text-center mb-6">
+        Live News Channels
+      </h1>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div className="md:col-span-2">
           <div className="aspect-w-16 aspect-h-9 bg-black rounded-lg overflow-hidden">
@@ -76,18 +92,26 @@ export default function LiveNewsPage() {
               allowFullScreen
             ></iframe>
           </div>
-          <h2 className="text-xl font-semibold mt-4 text-center">{selectedChannel.name}</h2>
+          <h2 className="text-xl font-semibold mt-4 text-center">
+            {selectedChannel.name}
+          </h2>
         </div>
         <div className="space-y-4">
           {newsChannels.map((channel) => (
             <div
               key={channel.name}
               className={`p-2 cursor-pointer rounded-lg flex items-center space-x-4 bg-gray-800 hover:bg-gray-700 transition ${
-                selectedChannel.name === channel.name ? "border border-blue-500" : ""
+                selectedChannel.name === channel.name
+                  ? "border border-blue-500"
+                  : ""
               }`}
               onClick={() => setSelectedChannel(channel)}
             >
-              <img src={channel.thumbnail} alt={channel.name} className="w-20 h-12 rounded-lg" />
+              <img
+                src={channel.thumbnail}
+                alt={channel.name}
+                className="w-20 h-12 rounded-lg"
+              />
               <span className="text-lg font-medium">{channel.name}</span>
             </div>
           ))}

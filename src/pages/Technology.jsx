@@ -1,11 +1,7 @@
-import React from 'react'
+import React from "react";
 
 const Technology = () => {
-  return (
-    <>
-      This is a Technology page
-    </>
-  )
-}
+  return <>This is a Technology page</>
+};
 
-export default Technology
+export default Technology;

@@ -18,10 +18,16 @@ const News = () => {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {articles.map((article, index) => (
           <div key={index} className="p-4 border rounded-lg shadow">
-            <img src={article.urlToImage} alt="" className="w-full h-40 object-cover mb-2" />
+            <img
+              src={article.urlToImage}
+              alt=""
+              className="w-full h-40 object-cover mb-2"
+            />
             <h3 className="text-lg font-semibold">{article.title}</h3>
             <p>{article.description}</p>
-            <a href={article.url} target="_blank" className="text-blue-500">Read More</a>
+            <a href={article.url} target="_blank" className="text-blue-500">
+              Read More
+            </a>
           </div>
         ))}
       </div>

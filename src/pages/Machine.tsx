@@ -1,11 +1,11 @@
-import NewsPage from "../components/NewsPage"
+import NewsPage from "../components/NewsPage";
 
 const Machine = () => {
-    return (
-        <div>
-            <NewsPage keyword="Machine Learning" />;
-        </div>
-    )
-}
+  return (
+    <div>
+      <NewsPage keyword="Machine Learning" />
+    </div>
+  );
+};
 
-export default Machine
+export default Machine;

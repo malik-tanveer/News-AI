@@ -1,12 +1,11 @@
-import NewsPage from "../components/NewsPage"
+import NewsPage from "../components/NewsPage";
 
 const Software = () => {
   return (
     <div>
-            <NewsPage keyword="Softwares" />;
-
+      <NewsPage keyword="Softwares" />
     </div>
-  )
-}
+  );
+};
 
-export default Software
+export default Software;

@@ -11,7 +11,7 @@
 //         const NEWS_URL = `https://newsapi.org/v2/everything?q=forex trading&language=en&apiKey=${API_KEY}`;
 //         const response = await fetch(NEWS_URL);
 //         const data = await response.json();
-        
+
 //         console.log("Forex News Response:", data); // ✅ Debugging: Check API response
 
 //         if (data.articles && data.articles.length > 0) {
@@ -61,19 +61,15 @@
 
 // export default Forex;
 
-
-
-import React from 'react'
-import NewsPage from "../components/NewsPage"
-
+import React from "react";
+import NewsPage from "../components/NewsPage";
 
 const Forex = () => {
   return (
     <div>
-      <NewsPage keyword="Forex Markets" />;
-
+      <NewsPage keyword="Forex Markets" />
     </div>
-  )
-}
+  );
+};
 
-export default Forex
+export default Forex;

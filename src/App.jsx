@@ -5,40 +5,40 @@ import Home from "./pages/Home";
 import WorldNews from "./pages/WorldNews";
 import Football from "./pages/Football";
 import CricketNews from "./pages/CricketNews";
-import BasketballNews from "./pages/BasketballNews"
-import HockeyNews from "./pages/HockeyNews"
-import TennisNews from "./pages/TennisNews"
-import Boxing from "./pages/Boxing"
-import Cycling from "./pages/Cycling"
-import StockMarketNews from "./pages/StockMarketNews"
-import CryptoNews from "./pages/CryptoNews"
-import BankingNews from "./pages/BankingNews"
-import RealEstateNews from "./pages/RealEstateNews"
-import Uk from "./pages/Uk"
-import Us from "./pages/Us"
-import Pakistan from "./pages/Pakistan"
-import Bangladesh from "./pages/Bangladesh"
-import India from "./pages/India"
-import Australia from "./pages/Australia"
-import Forex from "./pages/Forex"
-import AI_Updates from "./pages/AI_Updates"
-import Tech_News from "./pages/Tech_News"
-import Gadgets from "./pages/Gadgets"
-import Startups from "./pages/Startups"
-import Software from "./pages/Software"
-import Machine from "./pages/Machine"
-import China from "./pages/China"
-import Italy from "./pages/Italy"
-import Canada from "./pages/Canada"
-import New_zealand from "./pages/New_zealand"
-import France from "./pages/France"
-import Germany from "./pages/Germany"
-import Japan from "./pages/Japan"
-import Saudi_arabia from "./pages/Saudi_arabia"
-import Turkey from "./pages/Turkey"
-// import NewsDetail from "./pages/NewsDetail";
+import BasketballNews from "./pages/BasketballNews";
+import HockeyNews from "./pages/HockeyNews";
+import TennisNews from "./pages/TennisNews";
+import Boxing from "./pages/Boxing";
+import Cycling from "./pages/Cycling";
+import StockMarketNews from "./pages/StockMarketNews";
+import CryptoNews from "./pages/CryptoNews";
+import BankingNews from "./pages/BankingNews";
+import RealEstateNews from "./pages/RealEstateNews";
+import Uk from "./pages/Uk";
+import Us from "./pages/Us";
+import Pakistan from "./pages/Pakistan";
+import Bangladesh from "./pages/Bangladesh";
+import India from "./pages/India";
+import Australia from "./pages/Australia";
+import Forex from "./pages/Forex";
+import AI_Updates from "./pages/AI_Updates";
+import Tech_News from "./pages/Tech_News";
+import Gadgets from "./pages/Gadgets";
+import Startups from "./pages/Startups";
+import Software from "./pages/Software";
+import Machine from "./pages/Machine";
+import China from "./pages/China";
+import Italy from "./pages/Italy";
+import Canada from "./pages/Canada";
+import New_zealand from "./pages/New_zealand";
+import France from "./pages/France";
+import Germany from "./pages/Germany";
+import Japan from "./pages/Japan";
+import Saudi_arabia from "./pages/Saudi_arabia";
+import Turkey from "./pages/Turkey";
 import Footer from "./components/Footer";
-import LiveNews from "./pages/LiveNews";
+import About from "./pages/About";
+import NotFound from "./pages/NotFound";
 
 function App() {
   return (
@@ -46,8 +46,7 @@ function App() {
       <Navbar />
       <Routes>
         <Route path="/" element={<Home />} />
-        {/* <Route path="/news/:index" element={<NewsDetail />} /> */}
-        {/* <Route path="/Lives" element={<LiveNews />} /> */}
+        <Route path="/about" element={<About />} />
         {/* Politics */}
         <Route path="/Uk" element={<Uk />} />
         <Route path="/Us" element={<Us />} />
@@ -90,6 +89,7 @@ function App() {
 
         {/* World News */}
         <Route path="/world-news" element={<WorldNews />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
       <Footer />
     </Router>

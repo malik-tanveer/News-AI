@@ -49,20 +49,15 @@
 
 // export default CryptoNews;
 
-
-
-
-import React from 'react'
-import NewsPage from "../components/NewsPage"
-
+import React from "react";
+import NewsPage from "../components/NewsPage";
 
 const CryptoNews = () => {
   return (
     <div>
-      <NewsPage keyword="Crypto" />;
-
+      <NewsPage keyword="Crypto" />
     </div>
-  )
-}
+  );
+};
 
-export default CryptoNews
+export default CryptoNews;

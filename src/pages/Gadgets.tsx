@@ -1,11 +1,12 @@
-import NewsPage from "../components/NewsPage"
+import React from "react";
+import NewsPage from "../components/NewsPage";
 
 const Gadgets = () => {
   return (
     <div>
-      <NewsPage keyword="Gadgets" />;
+      <NewsPage keyword="Gadgets" />
     </div>
-  )
-}
+  );
+};
 
-export default Gadgets
+export default Gadgets;

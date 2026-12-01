@@ -1,252 +1,102 @@
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { FiArrowUpRight, FiMenu, FiX } from "react-icons/fi";
+import React from "react";
+
+const links = [
+  { label: "Home", to: "/" },
+  { label: "About", to: "/about" },
+  { label: "World", to: "/world-news" },
+  { label: "Technology", to: "/Technews" },
+  { label: "Business", to: "/stock-market" },
+  { label: "Sports", to: "/football" },
+  { label: "Entertainment", to: "/entertainment" },
+];
 
 export default function Navbar() {
-  const [isOpen, setIsOpen] = useState(false);
-  const [activeMenu, setActiveMenu] = useState<string | null>(null);
-  const [dropdownTimeout, setDropdownTimeout] = useState<NodeJS.Timeout | null>(null);
-
-  const handleMouseEnter = (menu: string) => {
-    if (dropdownTimeout) clearTimeout(dropdownTimeout);
-    setActiveMenu(menu);
-  };
-
-  const handleMouseLeave = () => {
-    const timeout = setTimeout(() => {
-      setActiveMenu(null);
-    }, 300); // 300ms delay
-    setDropdownTimeout(timeout);
-  };
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    document.body.classList.toggle("drawer-is-open", open);
+    return () => document.body.classList.remove("drawer-is-open");
+  }, [open]);
 
   return (
     <>
-      {/* 🔥 Gradient Navbar */}
-      <nav className="bg-gradient-to-r from-blue-900 via-purple-800 to-blue-900 text-white p-4 fixed top-0 left-0 w-full z-50 shadow-lg backdrop-blur-lg">
-        <div className="container mx-auto flex justify-between items-center">
-          {/* 🔹 Logo */}
-          <Link to="/" className="text-2xl font-bold tracking-wider hover:text-gray-300 transition duration-300">
-            Bootpress
+      <header className="site-header">
+        <nav className="nav-inner" aria-label="Main navigation">
+          <Link className="brand" to="/" onClick={() => setOpen(false)}>
+            <img className="brand-logo" src="/IMG-20251206-WA0016.jpg" alt="" />
+            <span>
+              Sofotonic Brief<small>A SOFOTONIC NEWSROOM</small>
+            </span>
           </Link>
-
-          {/* 📱 Mobile Menu Button */}
+          <div className="nav-links">
+            {links.map((link) => (
+              <Link key={link.label} to={link.to}>
+                {link.label}
+              </Link>
+            ))}
+          </div>
+          <a className="nav-cta" href="#headlines">
+            Get the brief <FiArrowUpRight />
+          </a>
           <button
-            className="md:hidden text-white focus:outline-none text-3xl"
-            onClick={() => setIsOpen(!isOpen)}
+            className="mobile-menu"
+            aria-label="Open navigation"
+            aria-expanded={open}
+            onClick={() => setOpen(true)}
           >
-            ☰
+            <FiMenu />
           </button>
-
-          {/* 🌐 Mega Menu */}
-          <ul
-            className={`md:flex md:gap-6 w-full md:w-auto transition-all duration-500 ${isOpen ? "block" : "hidden"
-              }`}
+        </nav>
+      </header>
+      <div
+        className={`drawer-scrim ${open ? "scrim-visible" : ""}`}
+        onClick={() => setOpen(false)}
+        aria-hidden="true"
+      />
+      <aside
+        className={`side-drawer ${open ? "drawer-open" : ""}`}
+        aria-label="Mobile navigation"
+        aria-hidden={!open}
+      >
+        <div className="drawer-top">
+          <Link className="brand" to="/" onClick={() => setOpen(false)}>
+            <img className="brand-logo" src="/IMG-20251206-WA0016.jpg" alt="" />
+            <span>
+              Sofotonic Brief<small>A SOFOTONIC NEWSROOM</small>
+            </span>
+          </Link>
+          <button
+            className="drawer-close"
+            aria-label="Close navigation"
+            onClick={() => setOpen(false)}
           >
-            <li>
-              <Link to="/" className="block py-3 px-4 hover:text-gray-300 transition duration-300">
-                Home
-              </Link>
-            </li>
-
-            {/* 🏆 Sports */}
-            <li
-              className="relative group"
-              onMouseEnter={() => handleMouseEnter("sports")}
-              onMouseLeave={handleMouseLeave}
-            >
-              <button
-                className="block py-3 px-4 hover:text-gray-300 transition duration-300"
-                onClick={() => setActiveMenu(activeMenu === "sports" ? null : "sports")}
-              >
-                Sports
-              </button>
-              <div
-                className={`absolute left-0 mt-2 w-64 bg-white text-black shadow-xl rounded-xl p-4 z-50 transition-all duration-300 ${activeMenu === "sports" ? "opacity-100 scale-100" : "opacity-0 scale-95 pointer-events-none"
-                  }`}
-              >
-                <Link to="/football" className="block py-2 hover:bg-gray-200 rounded-lg px-3 transition">
-                  Football
-                </Link>
-                <Link to="/cricket" className="block py-2 hover:bg-gray-200 rounded-lg px-3 transition">
-                  Cricket
-                </Link>
-                <Link to="/basketball" className="block py-2 hover:bg-gray-200 rounded-lg px-3 transition">
-                  Basketball
-                </Link>
-                <Link to="/hockey" className="block py-2 hover:bg-gray-200 rounded-lg px-3 transition">
-                  Hockey
-                </Link>
-                <Link to="/boxing" className="block py-2 hover:bg-gray-200 rounded-lg px-3 transition">
-                  Boxing
-                </Link>
-                <Link to="/cycling" className="block py-2 hover:bg-gray-200 rounded-lg px-3 transition">
-                  Cycling
-                </Link>
-                <Link to="/tennis" className="block py-2 hover:bg-gray-200 rounded-lg px-3 transition">
-                  Tennis
-                </Link>
-              </div>
-
-
-            </li>
-
-            {/* 🏛️ Politics */}
-            <li
-              className="relative group"
-              onMouseEnter={() => handleMouseEnter("politics")}
-              onMouseLeave={handleMouseLeave}
-            >
-              <button
-                className="block py-3 px-4 hover:text-gray-300 transition duration-300"
-                onClick={() => setActiveMenu(activeMenu === "politics" ? null : "politics")}
-              >
-                Politics
-              </button>
-
-              <div
-                className={`absolute left-0 mt-2 w-64 bg-white text-black shadow-xl rounded-xl p-4 z-50 
-      transition-all duration-500 transform 
-      ${activeMenu === "politics" ? "opacity-100 scale-100 translate-y-0" : "opacity-0 scale-95 -translate-y-5 pointer-events-none"}`}
-                style={{ maxHeight: "300px", overflowY: "auto" }}
-              >
-                <div className="max-h-60 overflow-y-auto 
-        scrollbar-thin scrollbar-thumb-blue-500 scrollbar-track-gray-200 
-        scrollbar-thumb-rounded-full scrollbar-track-rounded-full 
-        hover:scrollbar-thumb-blue-700 transition-all duration-300">
-
-                  <Link to="/Pakistan" className="block py-2 hover:bg-gray-100 rounded-lg px-3 transition">
-                    🇵🇰 Pakistan
-                  </Link>
-                  <Link to="/Us" className="block py-2 hover:bg-gray-100 rounded-lg px-3 transition">
-                    🇺🇸 USA
-                  </Link>
-                  <Link to="/Uk" className="block py-2 hover:bg-gray-100 rounded-lg px-3 transition">
-                    🇬🇧 UK
-                  </Link>
-                  <Link to="/India" className="block py-2 hover:bg-gray-100 rounded-lg px-3 transition">
-                    🇮🇳 India
-                  </Link>
-                  <Link to="/Bangladesh" className="block py-2 hover:bg-gray-100 rounded-lg px-3 transition">
-                    🇧🇩 Bangladesh
-                  </Link>
-                  <Link to="/China" className="block py-2 hover:bg-gray-100 rounded-lg px-3 transition">
-                    🇨🇳 China
-                  </Link>
-                  <Link to="/Japan" className="block py-2 hover:bg-gray-100 rounded-lg px-3 transition">
-                    🇯🇵 Japan
-                  </Link>
-                  <Link to="/Saudi_Arabia" className="block py-2 hover:bg-gray-100 rounded-lg px-3 transition">
-                    🇸🇦 Saudi Arabia
-                  </Link>
-                  <Link to="/Turkey" className="block py-2 hover:bg-gray-100 rounded-lg px-3 transition">
-                    🇹🇷 Turkey
-                  </Link>
-                  <Link to="/France" className="block py-2 hover:bg-gray-100 rounded-lg px-3 transition">
-                    🇫🇷 France
-                  </Link>
-                  <Link to="/Germany" className="block py-2 hover:bg-gray-100 rounded-lg px-3 transition">
-                    🇩🇪 Germany
-                  </Link>
-                  <Link to="/Italy" className="block py-2 hover:bg-gray-100 rounded-lg px-3 transition">
-                    🇮🇹 Italy
-                  </Link>
-                  <Link to="/New_Zealand" className="block py-2 hover:bg-gray-100 rounded-lg px-3 transition">
-                    🇳🇿 New Zealand
-                  </Link>
-                  <Link to="/Canada" className="block py-2 hover:bg-gray-100 rounded-lg px-3 transition">
-                    🇨🇦 Canada
-                  </Link>
-                  <Link to="/Australia" className="block py-2 hover:bg-gray-100 rounded-lg px-3 transition">
-                    🇦🇺 Australia
-                  </Link>
-                </div>
-              </div>
-            </li>
-
-
-            {/* 💰 Finance */}
-            <li
-              className="relative group"
-              onMouseEnter={() => handleMouseEnter("finance")}
-              onMouseLeave={handleMouseLeave}
-            >
-              <button
-                className="block py-3 px-4 hover:text-gray-300 transition duration-300"
-                onClick={() => setActiveMenu(activeMenu === "finance" ? null : "finance")}
-              >
-                Finance
-              </button>
-              <div
-                className={`absolute left-0 mt-2 w-64 bg-white text-black shadow-xl rounded-xl p-4 z-50 transition-all duration-300 ${activeMenu === "finance" ? "opacity-100 scale-100" : "opacity-0 scale-95 pointer-events-none"
-                  }`}
-              >
-                <Link to="/stock-market" className="block py-2 hover:bg-gray-200 rounded-lg px-3 transition">
-                  Stock Market
-                </Link>
-                <Link to="/banking" className="block py-2 hover:bg-gray-200 rounded-lg px-3 transition">
-                  Banking
-                </Link>
-                <Link to="/crypto" className="block py-2 hover:bg-gray-200 rounded-lg px-3 transition">
-                  Crypto
-                </Link>
-                <Link to="/real-estate" className="block py-2 hover:bg-gray-200 rounded-lg px-3 transition">
-                  Real-estate
-                </Link>
-                <Link to="/Forex" className="block py-2 hover:bg-gray-200 rounded-lg px-3 transition">
-                  Forex Market
-                </Link>
-              </div>
-            </li>
-
-            {/* 🔬 Technology */}
-            <li
-              className="relative group"
-              onMouseEnter={() => handleMouseEnter("technology")}
-              onMouseLeave={handleMouseLeave}
-            >
-              <button
-                className="block py-3 px-4 hover:text-gray-300 transition duration-300"
-                onClick={() => setActiveMenu(activeMenu === "technology" ? null : "technology")}
-              >
-                Technology
-              </button>
-              <div
-                className={`absolute left-0 mt-2 w-64 bg-white text-black shadow-xl rounded-xl p-4 z-50 transition-all duration-300 ${activeMenu === "technology" ? "opacity-100 scale-100" : "opacity-0 scale-95 pointer-events-none"
-                  }`}
-              >
-                <Link to="/Machine learning" className="block py-2 hover:bg-gray-200 rounded-lg px-3 transition">
-                  Machine Learning
-                </Link>
-                <Link to="/Gadgets" className="block py-2 hover:bg-gray-200 rounded-lg px-3 transition">
-                  Gadgets
-                </Link>
-                <Link to="/Software" className="block py-2 hover:bg-gray-200 rounded-lg px-3 transition">
-                  Software Development
-                </Link>
-                <Link to="/Ai Updates" className="block py-2 hover:bg-gray-200 rounded-lg px-3 transition">
-                  Updates AI 
-                </Link>
-                <Link to="/Technews" className="block py-2 hover:bg-gray-200 rounded-lg px-3 transition">
-                  Tech News
-                </Link>
-                <Link to="/startups" className="block py-2 hover:bg-gray-200 rounded-lg px-3 transition">
-                Startups
-                </Link>
-              </div>
-            </li>
-
-
-            <li>
-
-              <Link to="/world-news" className="block py-3 px-4 hover:text-gray-300 transition duration-300">
-                World News
-              </Link>
-            </li>
-          </ul>
+            <FiX />
+          </button>
         </div>
-      </nav>
-
-      {/* Content Spacer (تاکہ Navbar Content کے اوپر نہ آئے) */}
-      <div className="pt-20 relative z-0"></div>
+        <p className="drawer-label">EXPLORE THE NEWS</p>
+        <div className="drawer-links">
+          {links.map((link, index) => (
+            <Link key={link.label} to={link.to} onClick={() => setOpen(false)}>
+              <span className="drawer-index">0{index + 1}</span>
+              {link.label}
+              <FiArrowUpRight />
+            </Link>
+          ))}
+        </div>
+        <a
+          className="drawer-brief-link"
+          href="#headlines"
+          onClick={() => setOpen(false)}
+        >
+          Browse today’s headlines <FiArrowUpRight />
+        </a>
+        <div className="drawer-footer">
+          Sofotonic Brief <span>·</span> Independent perspective, daily.
+        </div>
+      </aside>
+      <div className="nav-spacer" />
     </>
   );
 }
